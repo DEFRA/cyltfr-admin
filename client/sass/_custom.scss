@@ -90,6 +90,18 @@ $ea-green: #029e42;
   line-height: 1.25;
 }
 
+.login-section-profile {
+  position: relative;
+}
+
+.login-section-approver-link {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  white-space: nowrap;
+}
+
 .ea-logo {
   background-image: url("../images/ealogo.png");
   width: 200px;
