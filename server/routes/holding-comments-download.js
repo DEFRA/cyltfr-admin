@@ -1,4 +1,3 @@
-const { ZipArchive } = require('archiver')
 const { PassThrough } = require('node:stream')
 const config = require('../config')
 
@@ -6,6 +5,7 @@ module.exports = {
   method: 'GET',
   path: '/holding-comments.zip',
   handler: async (request, h) => {
+    const { ZipArchive } = await import('archiver')
     const { auth, provider } = request
     const comments = await provider.getFile()
     const holdingComments = comments.filter(comment =>
