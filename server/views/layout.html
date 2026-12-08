@@ -43,13 +43,16 @@
     <span class="login-section">
       {% if auth %}
       {% if auth.isAuthenticated %}
-      <span>
+      <span class="login-section-profile">
         <b title="{{auth.credentials.profile.email}}">
           {{auth.credentials.profile.displayName}}
           {% if (auth.credentials.isApprover) %}(Approver){% endif %}
         </b>
         <span class="divider">|</span>
         <a href="/logout">Logout</a>
+        {% if auth.credentials.isApprover %}
+        <a href="/reminder-email-list" class="login-section-approver-link">Approver email list</a>
+        {% endif %}
       </span>
       {% else %}
       <a href="/login">Login</a>
@@ -64,10 +67,6 @@
 {% endblock %}
 
 {% block content %}
-<div style="float: right;">
-<a href="/comment-guidance" target="_blank">Comment guidance</a>
-{% if (auth.credentials.isApprover) %}<a href="/reminder-email-list" style="float: right; padding-left: 10px;">Approver email list</a>{% endif %}
-</div>
 <h1 class="govuk-heading-l">Check your long term flood risk console</h1>
 {% block body %}{% endblock %}
 <footer class="console-footer">
