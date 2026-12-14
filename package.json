@@ -14,10 +14,14 @@
     "test:audit": "npm audit --omit dev --json | bin/audit-check",
     "test:lint": "eslint",
     "postinstall": "npm run build",
-    "build:container": "docker build . -t ltfmgmt:v1",
-    "package:container": "docker save --output ltfmgmt.tar ltfmgmt:v1",
-    "start:container": "docker run -v ~/.aws/:/root/.aws:ro -p 3001:3000 --rm --env-file .env --name ltfmgmt ltfmgmt:v1",
-    "debug:container": "docker run -v ~/.aws/:/root/.aws:ro -p 3000:3000 -p 9229:9229 --rm --env-file .env --name ltfmgmt ltfmgmt:v1 node --inspect-brk=0.0.0.0:9229 index.js"
+    "container:build": "docker build -t cyltfr-admin .",
+    "container:builddebug": "docker build -t cyltfr-admin-debug .",
+    "container:start": "docker run -v ~/.aws/:/root/.aws:ro -p 3001:3000 --rm --env-file .env --name admin cyltfr-admin",
+    "container:debug": "docker run -v ~/.aws/:/root/.aws:ro -p 3000:3000 -p 127.0.0.1:9229:9229 --rm --env-file .env --name admin-debug cyltfr-admin-debug node --inspect-brk=0.0.0.0:9229 index.js",
+    "container:stop": "docker container kill admin",
+    "container:stopdebug": "docker container kill admin-debug",
+    "cd": "npm run container:debug",
+    "cx": "npm run container:stopdebug"
   },
   "author": "defra.gov.uk",
   "license": "OGL-UK-3.0",
