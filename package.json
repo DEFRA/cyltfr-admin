@@ -38,6 +38,7 @@
     "@turf/helpers": "7.3.5",
     "@turf/intersect": "7.3.5",
     "@turf/turf": "7.3.5",
+    "archiver": "8.0.0",
     "blipp": "4.0.2",
     "dotenv": "17.4.2",
     "govuk-frontend": "6.6.0",
@@ -76,7 +77,11 @@
   "audit-check": {
     "threshold": "moderate",
     "ogr2ogr": {
-      "version": "6.0.1",
+      "version": "7.0.0",
+      "minimatch": {}
+    },
+    "archiver": {
+      "version": "8.0.0",
       "minimatch": {}
     },
     "neostandard": {

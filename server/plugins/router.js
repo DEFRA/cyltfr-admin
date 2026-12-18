@@ -8,6 +8,7 @@ const routes = [].concat(
   require('../routes/shp2json'),
   require('../routes/comment-guidance'),
   require('../routes/comments-csv'),
+  require('../routes/holding-comments-download'),
   require('../routes/status'),
   require('../routes/public')
 )
