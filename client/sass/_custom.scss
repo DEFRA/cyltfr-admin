@@ -90,6 +90,18 @@ $ea-green: #029e42;
   line-height: 1.25;
 }
 
+.login-section-profile {
+  position: relative;
+}
+
+.login-section-approver-link {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  white-space: nowrap;
+}
+
 .ea-logo {
   background-image: url("../images/ealogo.png");
   width: 200px;
@@ -124,27 +136,57 @@ $ea-green: #029e42;
 }
 
 .home-buttons {
-  min-width: 250px;
-  max-width: 250px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.button-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.add-section,
+.download-section {
+  display: flex;
+  flex: 1 1 450px;
+  flex-direction: column;
+}
+
+.download-section {
+  border-left: 2px solid govuk-functional-colour("border");
+  padding-left: 12px;
+}
+
+@media (max-width: 960px) {
+  .download-section {
+    border-left: none;
+    padding-left: 0;
+  }
 }
 
 .comment-buttons-group {
   display: flex;
-  gap: 25px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .comment-buttons {
   display: flex;
+  flex: 1 1 200px;
   flex-direction: column;
-  max-width: 250px;
+  min-width: 0;
   justify-content: space-between;
-  padding-right: 25px;
-  border-right: 1px solid govuk-functional-colour("border");
+  position: relative;
 }
 
-.comment-buttons:last-child {
-  border-right: none;
+.comment-buttons:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -6px;
+  bottom: 0;
+  border-right: 1px solid govuk-functional-colour("border");
 }
 
 .options-buttons {
