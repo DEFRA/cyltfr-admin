@@ -17,7 +17,7 @@ module.exports = {
       provider.getFile(`${config.holdingCommentsPrefix}/${comment.keyname}`)
     ))
 
-    const archive = new ZipArchive({ zlib: { level: 9 } })
+    const archive = new ZipArchive({ zlib: { level: 3 } })
     archive.append(JSON.stringify(holdingComments, null, 2), { name: 'manifest.json' })
 
     holdingComments.forEach((comment, index) => {
