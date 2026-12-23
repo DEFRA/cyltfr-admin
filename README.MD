@@ -24,7 +24,7 @@ This repository is part of the CYLTFR service which also includes:\
 
 
 ## Prerequisites
-Node v22.x/ 
+Node v26.x\
 Docker v20.10.0+
 
 ## Environment variables
